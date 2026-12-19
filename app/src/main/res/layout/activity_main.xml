@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+<LinearLayout
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="16dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="Scanner codes" android:textSize="26sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+        <TextView android:id="@+id/nOk" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#3CCF7A" android:textStyle="bold" android:textSize="16sp" android:text="0 bons" />
+        <TextView android:id="@+id/nNo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textColor="#E8452C" android:textStyle="bold" android:textSize="16sp" android:text="0 pas bons" />
+    </LinearLayout>
+
+    <FrameLayout android:id="@+id/view" android:layout_width="match_parent" android:layout_height="280dp"
+        android:layout_marginTop="12dp" android:background="#050A1F" android:padding="4dp">
+        <androidx.camera.view.PreviewView android:id="@+id/preview"
+            android:layout_width="match_parent" android:layout_height="match_parent" />
+        <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop" android:visibility="gone" />
+        <View android:id="@+id/aim" android:layout_width="match_parent" android:layout_height="110dp"
+            android:layout_gravity="center" android:layout_marginHorizontal="32dp" android:background="@drawable/aim" />
+        <View android:id="@+id/flash" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="#FFFFFF" android:alpha="0" />
+    </FrameLayout>
+
+    <LinearLayout android:id="@+id/res" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp" android:layout_marginTop="12dp" android:background="@drawable/panel">
+        <TextView android:id="@+id/verdict" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Prêt" android:textSize="40sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+        <TextView android:id="@+id/code" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="—" android:textSize="32sp" android:textStyle="bold" android:textColor="#FFFFFF"
+            android:letterSpacing="0.04" android:textIsSelectable="true" />
+        <TextView android:id="@+id/why" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Visez un code-barres : il est lu automatiquement." android:textSize="16sp" android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <Button android:id="@+id/toggle" android:layout_width="match_parent" android:layout_height="64dp"
+        android:layout_marginTop="12dp" android:text="Mettre le scan en pause" android:textSize="18sp"
+        android:backgroundTint="#F7E463" android:textColor="#0B1433" android:textAllCaps="false" />
+
+    <Button android:id="@+id/save" android:layout_width="match_parent" android:layout_height="56dp"
+        android:layout_marginTop="8dp" android:text="Enregistrer le dernier scan (JPG)" android:textSize="16sp"
+        android:backgroundTint="#3B4FD8" android:textColor="#FFFFFF" android:textAllCaps="false" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="8dp">
+        <EditText android:id="@+id/manIn" android:layout_width="0dp" android:layout_weight="1" android:layout_height="56dp"
+            android:hint="Taper un numéro" android:inputType="number" android:textColor="#FFFFFF"
+            android:textColorHint="#A9B4DC" android:imeOptions="actionDone" />
+        <Button android:id="@+id/manOk" android:layout_width="wrap_content" android:layout_height="56dp"
+            android:text="OK" android:textAllCaps="false" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp" android:layout_marginTop="20dp" android:background="@drawable/panel">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Codes attendus (facultatif)" android:textSize="20sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#A9B4DC"
+            android:text="Un code par ligne. Si la liste est remplie, un code est « bon » seulement s'il y figure. Sinon, seule la clé de contrôle (EAN-13, EAN-8, UPC) est vérifiée." />
+        <EditText android:id="@+id/list" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minLines="4" android:gravity="top" android:inputType="textMultiLine"
+            android:textColor="#FFFFFF" android:textColorHint="#A9B4DC" android:hint="3017620422003" />
+        <CheckBox android:id="@+id/dup" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:text="Refuser un code déjà scanné (doublon)" android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp" android:layout_marginTop="20dp" android:background="@drawable/panel">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Historique" android:textSize="20sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+        <LinearLayout android:id="@+id/hist" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <Button android:id="@+id/clear" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:layout_marginTop="8dp" android:text="Tout effacer" android:textAllCaps="false" />
+    </LinearLayout>
+</LinearLayout>
+</ScrollView>

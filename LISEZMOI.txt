@@ -1,0 +1,30 @@
+SCANNER CODES – appli Android hors ligne
+========================================
+
+Ce que fait l'appli
+- Scan automatique en continu avec la caméra arrière (aucun bouton à appuyer).
+- À chaque code : flash comme une photo, bip, vibration, numéro en grand, verdict ✓ BON / ✗ PAS BON.
+- Lecture 100 % hors ligne (modèle Google ML Kit intégré dans l'appli).
+- Liste de codes attendus (facultative) et refus des doublons.
+- Bouton « Enregistrer le dernier scan (JPG) » : image (photo + verdict + numéro, sans date ni heure)
+  rangée dans la Galerie, dossier « Scanner codes ».
+- Android 10 ou plus récent.
+
+Fabriquer l'APK (une seule fois, sur un ordinateur)
+1. Installer Android Studio (gratuit) : developer.android.com/studio
+2. Dézipper ce dossier, puis Android Studio > Open > choisir le dossier ScannerCodes.
+   Attendre la fin de la synchronisation (barre en bas).
+3. Menu Build > Build App Bundle(s) / APK(s) > Build APK(s).
+4. Cliquer « locate » : le fichier app-debug.apk est dans app/build/outputs/apk/debug/.
+5. Copier app-debug.apk sur le téléphone (câble, e-mail, Drive…), l'ouvrir et accepter
+   « Installer des applis inconnues ».
+
+Sans Android Studio : fabrication automatique par GitHub (sur un ordinateur)
+1. Sur github.com, ouvrir le dépôt vide scanner-codes.
+2. « uploading an existing file » (ou Add file > Upload files).
+3. Dézipper ScannerCodes.zip, ouvrir le dossier ScannerCodes, tout sélectionner
+   (y compris le dossier .github, afficher les fichiers cachés si besoin)
+   et glisser le tout dans la page. Cliquer « Commit changes ».
+4. Onglet « Actions » : attendre environ 5 minutes que la coche devienne verte.
+5. Sur la page d'accueil du dépôt, à droite, « Releases » : télécharger ScannerCodes.apk
+   depuis le téléphone et l'ouvrir pour l'installer.
